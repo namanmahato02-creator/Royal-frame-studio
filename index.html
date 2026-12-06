@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Frame Studio — Luxury Wedding Photography & 4K Cinema</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#141418',
+            surfaceLight: '#1C1C22',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D06B',
+              dark: '#A6831E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Luxury Theme Styles */
+    body {
+      background-color: #0A0A0C;
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Gold Borders & Glows */
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .gold-border-hover:hover {
+      border-color: rgba(243, 208, 107, 0.55);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 50%, #B88E24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 60%, #B88E24 100%);
+    }
+    .gold-gradient-bg:hover {
+      background: linear-gradient(135deg, #F9DC85 0%, #DFBC48 60%, #C59B2C 100%);
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A32;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Add-on Card Active State */
+    .addon-card.active {
+      border-color: #D4AF37;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(20, 20, 24, 0.95) 100%);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Portfolio Image Zoom */
+    .portfolio-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Lightbox Fade */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    /* Date input dark mode icon fix */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.3) saturate(2) hue-rotate(10deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Studio Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-obsidian shadow-lg shadow-gold/20 group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl font-semibold tracking-wide text-white block leading-none">Royal Frame</span>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-gold-light/80 font-medium block mt-1">Cinema &amp; Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+          <a href="#home" class="hover:text-gold-light transition">Home</a>
+          <a href="#portfolio" class="hover:text-gold-light transition">Portfolio</a>
+          <a href="#packages" class="hover:text-gold-light transition">Packages</a>
+          <a href="#calculator" class="hover:text-gold-light transition">Calculator</a>
+          <a href="#reviews" class="hover:text-gold-light transition">Reviews</a>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#calculator" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full gold-gradient-bg text-obsidian font-semibold text-sm shadow-lg shadow-gold/20 transition active:scale-95">
+            <span>Estimate Budget</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-surface gold-border text-gold-light" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-gold/20 px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-sm font-medium text-zinc-200">
+        <a href="#home" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-gold-light">Home</a>
+        <a href="#portfolio" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-gold-light">Portfolio</a>
+        <a href="#packages" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-gold-light">Packages</a>
+        <a href="#calculator" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-gold-light">Budget Calculator</a>
+        <a href="#reviews" onclick="toggleMobileMenu(false)" class="py-1.5 hover:text-gold-light">Client Reviews</a>
+      </div>
+      <a href="#calculator" onclick="toggleMobileMenu(false)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl gold-gradient-bg text-obsidian font-semibold text-sm">
+        Estimate Your Budget
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. CINEMATIC HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Background Wedding Image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/141418/D4AF37?text=Royal+Frame+Studio'"
+        alt="Luxury Indian Wedding Photography"
+        class="w-full h-full object-cover object-center opacity-45 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/50 to-transparent"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/80 gold-border backdrop-blur-md mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+          <span class="text-xs font-medium tracking-widest uppercase text-gold-light">Luxury Wedding &amp; Event Cinematography</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.12] tracking-tight">
+          Capturing Timeless Stories in <span class="gold-gradient-text italic">4K Cinema</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed font-light">
+          From intimate pre-wedding portraits to grand royal destination weddings, Royal Frame Studio crafts editorial photography and cinematic films tailored to your celebration.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#calculator" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full gold-gradient-bg text-obsidian font-semibold text-sm sm:text-base shadow-xl shadow-gold/25 transition active:scale-95">
+            <span>Build Custom Package</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#portfolio" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-surface/80 hover:bg-surfaceLight text-white gold-border gold-border-hover font-medium text-sm sm:text-base backdrop-blur-md transition">
+            <span>Explore Portfolio</span>
+          </a>
+        </div>
+
+        <!-- Trust Stats Bar -->
+        <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">500+</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Luxury Events</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">4K</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Drone &amp; Cinema</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">Pan-India</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Destination Crew</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. FILTERABLE PORTFOLIO GALLERY + LIGHTBOX ==================== -->
+  <section id="portfolio" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Curated Visuals</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-2">Signature Portfolio</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="portfolio-filters" class="flex flex-wrap items-center gap-2">
+          <button onclick="filterPortfolio('All')" data-filter="All" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition gold-gradient-bg text-obsidian">All</button>
+          <button onclick="filterPortfolio('Wedding')" data-filter="Wedding" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-zinc-300 gold-border hover:text-gold-light">Wedding</button>
+          <button onclick="filterPortfolio('Pre-Wedding')" data-filter="Pre-Wedding" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-zinc-300 gold-border hover:text-gold-light">Pre-Wedding</button>
+          <button onclick="filterPortfolio('Candid')" data-filter="Candid" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-zinc-300 gold-border hover:text-gold-light">Candid</button>
+          <button onclick="filterPortfolio('Drone & Events')" data-filter="Drone & Events" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-zinc-300 gold-border hover:text-gold-light">Drone &amp; Events</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SIGNATURE PACKAGES SECTION ==================== -->
+  <section id="packages" class="py-20 sm:py-28 bg-surface/40 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Transparent Pricing</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-2">Curated Studio Packages</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3">
+          Start with one of our bestselling collections or load any package directly into the calculator to customize every detail.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+        <!-- Package 1: Silver Story -->
+        <div class="bg-surface rounded-3xl p-7 sm:p-8 gold-border gold-border-hover flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Essential</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-zinc-300 text-xs">1 Day Event</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-white mt-3">Silver Story</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-4xl font-bold text-white">₹45,000</span>
+              <span class="text-xs text-zinc-400">/ estimated</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-2">Ideal for intimate engagements, receptions, or single-day celebrations.</p>
+
+            <ul class="mt-6 space-y-3 text-sm text-zinc-300 border-t border-white/10 pt-6">
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 1 Day Traditional + Candid Photography</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> High-Res Color Graded Digital Gallery</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> Same-Day Instagram Edit Reel</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 300+ Retouched Signature Portraits</li>
+            </ul>
+          </div>
+
+          <button onclick="loadPresetPackage('silver')" class="mt-8 w-full py-3.5 rounded-xl bg-surfaceLight hover:bg-white/10 text-gold-light gold-border font-semibold text-sm transition active:scale-95">
+            Load in Calculator
+          </button>
+        </div>
+
+        <!-- Package 2: Royal Wedding (Most Popular) -->
+        <div class="relative bg-gradient-to-b from-[#1E1A10] to-surface rounded-3xl p-7 sm:p-8 border border-gold/60 shadow-2xl shadow-gold/10 flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full gold-gradient-bg text-obsidian text-xs font-bold uppercase tracking-wider shadow-lg">
+            Most Popular
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Signature</span>
+              <span class="px-3 py-1 rounded-full bg-gold/15 text-gold-light text-xs">2 Days Coverage</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-white mt-3">Royal Wedding</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-4xl font-bold gold-gradient-text">₹95,000</span>
+              <span class="text-xs text-zinc-400">/ estimated</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-2">Our complete wedding storytelling experience with 4K cinema &amp; luxury album.</p>
+
+            <ul class="mt-6 space-y-3 text-sm text-zinc-200 border-t border-gold/20 pt-6">
+              <li class="flex items-center gap-2.5"><span class="text-gold-light">✦</span> 2 Days Wedding + Haldi/Sangeet Coverage</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold-light">✦</span> Candid Photography + Cinematic 4K Film</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold-light">✦</span> 4K Drone Aerial Coverage</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold-light">✦</span> Luxury Karizma Album (50 Sheets)</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold-light">✦</span> 10% Bundle Discount Applied Automatically</li>
+            </ul>
+          </div>
+
+          <button onclick="loadPresetPackage('royal')" class="mt-8 w-full py-3.5 rounded-xl gold-gradient-bg text-obsidian font-bold text-sm shadow-lg shadow-gold/20 transition active:scale-95">
+            Load in Calculator
+          </button>
+        </div>
+
+        <!-- Package 3: Grand Destination -->
+        <div class="bg-surface rounded-3xl p-7 sm:p-8 gold-border gold-border-hover flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Bespoke Luxury</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-zinc-300 text-xs">3 Days · Outstation</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-white mt-3">Grand Destination</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-4xl font-bold text-white">₹1,65,000</span>
+              <span class="text-xs text-zinc-400">/ estimated</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-2">Full multi-day destination crew with pre-wedding shoot and live LED broadcast.</p>
+
+            <ul class="mt-6 space-y-3 text-sm text-zinc-300 border-t border-white/10 pt-6">
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 3 Days Full Destination Wedding Crew</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> Candid + 4K Cinema + Drone Aerials</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> Pre-Wedding Outdoor Shoot Included</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> Luxury Karizma Album + Same-Day Reels</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> Outstation Crew Travel Included</li>
+            </ul>
+          </div>
+
+          <button onclick="loadPresetPackage('grand')" class="mt-8 w-full py-3.5 rounded-xl bg-surfaceLight hover:bg-white/10 text-gold-light gold-border font-semibold text-sm transition active:scale-95">
+            Load in Calculator
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE LIVE PACKAGE & BUDGET CALCULATOR ==================== -->
+  <section id="calculator" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Instant Custom Quote</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-2">Live Budget Calculator</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3">
+          Select your event type, duration, and add-on services. Select <span class="text-gold-light font-medium">3 or more add-ons</span> to automatically unlock a <span class="text-gold-light font-medium">10% Combo Bundle Discount</span>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT COLUMN: CONFIGURATION -->
+        <div class="lg:col-span-7 space-y-8">
+
+          <!-- Step 1: Event Type -->
+          <div class="bg-surface rounded-3xl p-6 sm:p-7 gold-border">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-xl font-semibold text-white">1. Select Event Type</h3>
+              <span class="text-xs text-zinc-400">Base photography team included</span>
+            </div>
+            <div id="event-type-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: Duration & Location -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Event Duration Stepper -->
+            <div class="bg-surface rounded-3xl p-6 gold-border flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-white">2. Event Duration</h3>
+                <p class="text-xs text-zinc-400 mt-1">Number of shoot days (1–5 days)</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between bg-obsidian rounded-2xl p-2 gold-border">
+                <button type="button" onclick="changeDays(-1)" class="w-11 h-11 rounded-xl bg-surfaceLight hover:bg-gold hover:text-obsidian text-white font-bold text-lg transition flex items-center justify-center">−</button>
+                <div class="text-center">
+                  <span id="days-display" class="font-serif text-2xl font-bold text-gold-light">2</span>
+                  <span id="days-label" class="text-xs text-zinc-400 block">Days</span>
+                </div>
+                <button type="button" onclick="changeDays(1)" class="w-11 h-11 rounded-xl bg-surfaceLight hover:bg-gold hover:text-obsidian text-white font-bold text-lg transition flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- Coverage Location Toggle -->
+            <div class="bg-surface rounded-3xl p-6 gold-border flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-white">3. Coverage Location</h3>
+                <p class="text-xs text-zinc-400 mt-1">Outstation includes crew travel/stay</p>
+              </div>
+              <div class="mt-5 grid grid-cols-2 gap-2.5 bg-obsidian p-1.5 rounded-2xl gold-border">
+                <button type="button" id="loc-local" onclick="setLocationType('local')" class="py-3 px-3 rounded-xl text-xs font-semibold transition gold-gradient-bg text-obsidian">
+                  Local City<span class="block text-[10px] opacity-80 font-normal">₹0</span>
+                </button>
+                <button type="button" id="loc-outstation" onclick="setLocationType('outstation')" class="py-3 px-3 rounded-xl text-xs font-semibold transition text-zinc-300 hover:text-white">
+                  Outstation<span class="block text-[10px] text-gold-light font-normal">+₹15,000</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Add-on Services -->
+          <div class="bg-surface rounded-3xl p-6 sm:p-7 gold-border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-white">4. Add-on Services</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Tap any service to include it in your custom quote</p>
+              </div>
+              <span id="bundle-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-zinc-400 border border-white/10">
+                Select 3+ for 10% OFF
+              </span>
+            </div>
+
+            <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STICKY LIVE QUOTE & WHATSAPP BOOKING CARD -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-surface rounded-3xl p-6 sm:p-7 border border-gold/40 shadow-2xl shadow-black/60">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Live Estimate</span>
+                <h3 class="font-serif text-2xl font-semibold text-white mt-0.5">Your Custom Quote</h3>
+              </div>
+              <button type="button" onclick="resetCalculator()" class="text-xs text-zinc-400 hover:text-gold-light underline underline-offset-4 transition">
+                Reset
+              </button>
+            </div>
+
+            <!-- Itemized Breakdown -->
+            <div id="quote-breakdown" class="py-4 space-y-2.5 text-sm border-b border-white/10 max-h-60 overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Subtotal, Discount & Grand Total -->
+            <div class="py-4 space-y-2 border-b border-white/10">
+              <div class="flex items-center justify-between text-xs text-zinc-400">
+                <span>Subtotal</span>
+                <span id="quote-subtotal">₹0</span>
+              </div>
+              <div id="discount-row" class="hidden flex items-center justify-between text-xs text-emerald-400 font-medium">
+                <span>Combo Bundle Discount (10% OFF)</span>
+                <span id="quote-discount">-₹0</span>
+              </div>
+              <div class="flex items-end justify-between pt-2">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-zinc-400 block">Estimated Total</span>
+                  <span class="text-[11px] text-zinc-500">Inclusive of crew &amp; editing</span>
+                </div>
+                <span id="quote-grand-total" class="font-serif text-3xl sm:text-4xl font-bold gold-gradient-text">₹0</span>
+              </div>
+            </div>
+
+            <!-- Client Details Form -->
+            <div class="pt-5 space-y-3.5">
+              <p class="text-xs uppercase tracking-widest text-gold-light font-semibold">Booking Details</p>
+
+              <div>
+                <input type="text" id="client-name" placeholder="Your Full Name *" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="date" id="client-date" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition" />
+                <input type="text" id="client-city" placeholder="City / Venue *" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition" />
+              </div>
+
+              <div>
+                <textarea id="client-notes" rows="2" placeholder="Optional notes (e.g., Haldi morning, Reception evening...)" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition resize-none"></textarea>
+              </div>
+
+              <!-- Primary WhatsApp CTA -->
+              <button type="button" onclick="sendToWhatsApp()" class="w-full py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-[#25D366]/20 transition active:scale-[0.98] flex items-center justify-center gap-2.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391s.422.016.609.016c.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.312.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.625.172.312.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.312.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.312.406-.266.688-.156.281.109 1.797.844 2.109 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                </svg>
+                <span>Book &amp; Send Quote on WhatsApp</span>
+              </button>
+
+              <!-- Secondary Copy Estimate CTA -->
+              <button type="button" onclick="copyEstimate()" class="w-full py-3 px-4 rounded-xl bg-surfaceLight hover:bg-white/10 text-zinc-200 gold-border text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Copy Estimate to Clipboard</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CLIENT TESTIMONIALS ==================== -->
+  <section id="reviews" class="py-20 sm:py-28 bg-surface/40 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Client Love</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-2">Stories From Our Couples</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="bg-surface rounded-3xl p-7 gold-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-light text-sm mb-4">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "Royal Frame Studio captured our Udaipur wedding like a Bollywood film. Their drone shots of the palace baraat and the same-day Instagram reel left all our guests speechless!"
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full gold-gradient-bg text-obsidian font-bold text-sm flex items-center justify-center">AK</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Ananya &amp; Kabir Verma</p>
+              <p class="text-xs text-zinc-400">Royal Wedding · Udaipur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-surface rounded-3xl p-7 gold-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-light text-sm mb-4">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "Using their website calculator made budgeting so transparent. No hidden charges, super punctual crew, and the 50-sheet Karizma album quality is truly unmatched."
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full gold-gradient-bg text-obsidian font-bold text-sm flex items-center justify-center">RM</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Rohan &amp; Meera Nair</p>
+              <p class="text-xs text-zinc-400">2-Day Wedding · Mumbai</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-surface rounded-3xl p-7 gold-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-light text-sm mb-4">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "We booked them for our pre-wedding shoot and engagement night. They made us feel so comfortable in front of the camera—every candid portrait looks straight out of a magazine."
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full gold-gradient-bg text-obsidian font-bold text-sm flex items-center justify-center">PS</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Priya &amp; Siddharth Roy</p>
+              <p class="text-xs text-zinc-400">Pre-Wedding &amp; Engagement · Kolkata</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-gold/20 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl font-semibold text-white">Royal Frame Studio</span>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed max-w-xs">
+            Luxury wedding photography, 4K cinematic filmmaking, and aerial event coverage across India.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Studio Address</h4>
+          <p class="text-sm text-zinc-300">2nd Floor, Heritage Plaza, Park Avenue</p>
+          <p class="text-sm text-zinc-400 mt-1">Available for Pan-India Destination Events</p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Direct Contact</h4>
+          <p class="text-sm text-zinc-300">Phone / WhatsApp: +91 98765 43210</p>
+          <p class="text-sm text-zinc-400 mt-1">Email: bookings@royalframestudio.in</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <p>© 2026 Royal Frame Studio. All rights reserved.</p>
+        <p>Crafted for Timeless Celebrations</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 backdrop-blur-md p-4">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-surface/90 gold-border text-white hover:text-gold-light flex items-center justify-center transition" aria-label="Close Lightbox">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <button onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-surface/90 gold-border text-white hover:text-gold-light flex items-center justify-center transition" aria-label="Previous Image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center animate-fade-in">
+      <img id="lightbox-img" src="" alt="Portfolio Preview" class="max-h-[75vh] w-auto rounded-2xl gold-border object-contain shadow-2xl" />
+      <div class="mt-4 text-center">
+        <span id="lightbox-cat" class="text-xs uppercase tracking-widest text-gold-light font-semibold"></span>
+        <h4 id="lightbox-title" class="font-serif text-xl sm:text-2xl text-white mt-1"></h4>
+      </div>
+    </div>
+
+    <button onclick="navigateLightbox(1)" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-surface/90 gold-border text-white hover:text-gold-light flex items-center justify-center transition" aria-label="Next Image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP QUICK-CHAT BUTTON ==================== -->
+  <button onclick="openQuickWhatsApp()" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-obsidian shadow-2xl shadow-[#25D366]/30 flex items-center justify-center transition hover:scale-110 active:scale-95" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391s.422.016.609.016c.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.312.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.625.172.312.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.312.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.312.406-.266.688-.156.281.109 1.797.844 2.109 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </button>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // STUDIO CONFIGURATION — REPLACE WITH YOUR REAL WHATSAPP NUMBER (with 91)
+    // =========================================================================
+    const STUDIO_WHATSAPP_NUMBER = "919876543210"; // Format: CountryCode + Number (no + or spaces)
+
+    // =========================================================================
+    // 1. PORTFOLIO DATA
+    // =========================================================================
+    const PORTFOLIO_ITEMS = [
+      {
+        title: "The Royal Palace Varmala",
+        category: "Wedding",
+        img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Golden Hour Heritage Romance",
+        category: "Pre-Wedding",
+        img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Bridal Getting Ready Portrait",
+        category: "Candid",
+        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Aerial Grand Reception Lights",
+        category: "Drone & Events",
+        img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Sacred Pheras in 4K Cinema",
+        category: "Wedding",
+        img: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "Sunset Cliffs Couple Story",
+        category: "Pre-Wedding",
+        img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let filteredPortfolio = [...PORTFOLIO_ITEMS];
+    let currentLightboxIndex = 0;
+
+    // =========================================================================
+    // 2. CALCULATOR DATA & STATE
+    // =========================================================================
+    const EVENT_TYPES = [
+      { id: "wedding", label: "Wedding", basePrice: 25000, desc: "Traditional Photo + Video" },
+      { id: "prewedding", label: "Pre-Wedding", basePrice: 18000, desc: "Couple Story Shoot" },
+      { id: "engagement", label: "Engagement", basePrice: 16000, desc: "Ring Ceremony Coverage" },
+      { id: "reception", label: "Reception", basePrice: 18000, desc: "Evening Gala Coverage" },
+      { id: "corporate", label: "Corporate / Birthday", basePrice: 12000, desc: "Event Documentation" }
+    ];
+
+    const ADDONS = [
+      { id: "candid", name: "Candid Photography", price: 18000, unit: "day", icon: "📸" },
+      { id: "cinema4k", name: "Cinematic 4K Film", price: 22000, unit: "day", icon: "🎬" },
+      { id: "drone", name: "Drone Aerial Coverage", price: 12000, unit: "day", icon: "🚁" },
+      { id: "album", name: "Luxury Karizma Album (50 Sheets)", price: 14000, unit: "flat", icon: "📖" },
+      { id: "prewed", name: "Pre-Wedding Outdoor Shoot", price: 25000, unit: "flat", icon: "🌅" },
+      { id: "ledwall", name: "LED Wall & Live Broadcast", price: 18000, unit: "day", icon: "📺" },
+      { id: "reel", name: "Same-Day Instagram Edit Reel", price: 8000, unit: "flat", icon: "⚡" },
+      { id: "extra", name: "Extra Photographer", price: 9000, unit: "day", icon: "👤" }
+    ];
+
+    const OUTSTATION_FEE = 15000;
+
+    // Active Calculator State
+    const calcState = {
+      eventTypeId: "wedding",
+      days: 2,
+      location: "local", // 'local' | 'outstation'
+      selectedAddons: new Set(["candid", "cinema4k", "album"])
+    };
+
+    // Format number to Indian Rupee style (e.g., ₹1,24,500)
+    function formatINR(amount) {
+      return "₹" + Math.round(amount).toLocaleString("en-IN");
+    }
+
+    // =========================================================================
+    // 3. TOAST & MOBILE MENU HELPERS
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "bg-surface border border-gold/50 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium text-center pointer-events-auto animate-fade-in";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobile-menu");
+      if (typeof forceState === "boolean") {
+        menu.classList.toggle("hidden", !forceState);
+      } else {
+        menu.classList.toggle("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 4. PORTFOLIO & LIGHTBOX LOGIC
+    // =========================================================================
+    function renderPortfolio() {
+      const grid = document.getElementById("portfolio-grid");
+      grid.innerHTML = filteredPortfolio.map((item, idx) => `
+        <div onclick="openLightbox(${idx})" class="portfolio-card group relative rounded-2xl overflow-hidden bg-surface gold-border cursor-pointer aspect-[4/3]">
+          <img
+            src="${item.img}"
+            onerror="this.src='https://placehold.co/800x600/141418/D4AF37?text=${encodeURIComponent(item.title)}'"
+            alt="${item.title}"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/20 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 translate-y-1 group-hover:translate-y-0 transition">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-[10px] uppercase tracking-wider font-semibold">
+              ${item.category}
+            </span>
+            <h3 class="font-serif text-lg sm:text-xl text-white font-medium mt-2">${item.title}</h3>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterPortfolio(category) {
+      filteredPortfolio = category === "All"
+        ? [...PORTFOLIO_ITEMS]
+        : PORTFOLIO_ITEMS.filter(item => item.category === category);
+
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = "filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition gold-gradient-bg text-obsidian";
+        } else {
+          btn.className = "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-zinc-300 gold-border hover:text-gold-light";
+        }
+      });
+
+      renderPortfolio();
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxView();
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function navigateLightbox(step) {
+      currentLightboxIndex = (currentLightboxIndex + step + filteredPortfolio.length) % filteredPortfolio.length;
+      updateLightboxView();
+    }
+
+    function updateLightboxView() {
+      const item = filteredPortfolio[currentLightboxIndex];
+      if (!item) return;
+      document.getElementById("lightbox-img").src = item.img;
+      document.getElementById("lightbox-cat").textContent = item.category;
+      document.getElementById("lightbox-title").textContent = item.title;
+    }
+
+    // Keyboard support for Lightbox
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("lightbox-modal");
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") navigateLightbox(1);
+      if (e.key === "ArrowLeft") navigateLightbox(-1);
+    });
+
+    // =========================================================================
+    // 5. LIVE PACKAGE & BUDGET CALCULATOR LOGIC
+    // =========================================================================
+    function renderEventTypes() {
+      const grid = document.getElementById("event-type-grid");
+      grid.innerHTML = EVENT_TYPES.map(ev => {
+        const isActive = calcState.eventTypeId === ev.id;
+        return `
+          <button type="button" onclick="selectEventType('${ev.id}')" class="text-left p-3.5 rounded-2xl border transition ${
+            isActive
+              ? "border-gold bg-gold/15 shadow-lg shadow-gold/10"
+              : "border-white/10 bg-obsidian/70 hover:border-gold/40"
+          }">
+            <p class="text-sm font-semibold ${isActive ? "text-gold-light" : "text-white"}">${ev.label}</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">${formatINR(ev.basePrice)}/day</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderAddons() {
+      const grid = document.getElementById("addons-grid");
+      grid.innerHTML = ADDONS.map(addon => {
+        const isSelected = calcState.selectedAddons.has(addon.id);
+        return `
+          <button type="button" onclick="toggleAddon('${addon.id}')" class="addon-card ${isSelected ? "active" : ""} text-left p-4 rounded-2xl bg-obsidian/70 gold-border gold-border-hover transition flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="text-xl leading-none mt-0.5">${addon.icon}</span>
+              <div>
+                <p class="text-sm font-medium ${isSelected ? "text-gold-light" : "text-white"}">${addon.name}</p>
+                <p class="text-xs text-zinc-400 mt-0.5">+${formatINR(addon.price)}${addon.unit === "day" ? "/day" : " flat"}</p>
+              </div>
+            </div>
+            <div class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+              isSelected ? "bg-gold border-gold text-obsidian" : "border-zinc-600"
+            }">
+              ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectEventType(id) {
+      calcState.eventTypeId = id;
+      renderEventTypes();
+      updateQuoteSummary();
+    }
+
+    function changeDays(delta) {
+      const next = calcState.days + delta;
+      if (next < 1 || next > 5) return;
+      calcState.days = next;
+      document.getElementById("days-display").textContent = calcState.days;
+      document.getElementById("days-label").textContent = calcState.days === 1 ? "Day" : "Days";
+      updateQuoteSummary();
+    }
+
+    function setLocationType(loc) {
+      calcState.location = loc;
+      const localBtn = document.getElementById("loc-local");
+      const outBtn = document.getElementById("loc-outstation");
+
+      if (loc === "local") {
+        localBtn.className = "py-3 px-3 rounded-xl text-xs font-semibold transition gold-gradient-bg text-obsidian";
+        outBtn.className = "py-3 px-3 rounded-xl text-xs font-semibold transition text-zinc-300 hover:text-white";
+      } else {
+        outBtn.className = "py-3 px-3 rounded-xl text-xs font-semibold transition gold-gradient-bg text-obsidian";
+        localBtn.className = "py-3 px-3 rounded-xl text-xs font-semibold transition text-zinc-300 hover:text-white";
+      }
+      updateQuoteSummary();
+    }
+
+    function toggleAddon(id) {
+      if (calcState.selectedAddons.has(id)) {
+        calcState.selectedAddons.delete(id);
+      } else {
+        calcState.selectedAddons.add(id);
+      }
+      renderAddons();
+      updateQuoteSummary();
+    }
+
+    function calculateQuoteData() {
+      const eventObj = EVENT_TYPES.find(e => e.id === calcState.eventTypeId) || EVENT_TYPES[0];
+      const baseTotal = eventObj.basePrice * calcState.days;
+      const locationTotal = calcState.location === "outstation" ? OUTSTATION_FEE : 0;
+
+      const addonItems = [];
+      let addonsTotal = 0;
+
+      ADDONS.forEach(addon => {
+        if (calcState.selectedAddons.has(addon.id)) {
+          const cost = addon.unit === "day" ? addon.price * calcState.days : addon.price;
+          addonsTotal += cost;
+          addonItems.push({
+            name: addon.name,
+            detail: addon.unit === "day" ? `${formatINR(addon.price)} × ${calcState.days}d` : "Flat",
+            cost
+          });
+        }
+      });
+
+      const subtotal = baseTotal + locationTotal + addonsTotal;
+      const hasDiscount = calcState.selectedAddons.size >= 3;
+      const discountAmount = hasDiscount ? Math.round(subtotal * 0.10) : 0;
+      const grandTotal = subtotal - discountAmount;
+
+      return {
+        eventObj,
+        baseTotal,
+        locationTotal,
+        addonItems,
+        subtotal,
+        hasDiscount,
+        discountAmount,
+        grandTotal
+      };
+    }
+
+    function updateQuoteSummary() {
+      const q = calculateQuoteData();
+
+      // Update bundle badge
+      const badge = document.getElementById("bundle-badge");
+      if (q.hasDiscount) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+        badge.textContent = "✦ 10% Combo Discount Unlocked!";
+      } else {
+        const remaining = 3 - calcState.selectedAddons.size;
+        badge.className = "px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-zinc-400 border border-white/10";
+        badge.textContent = `Add ${remaining} more for 10% OFF`;
+      }
+
+      // Render itemized rows
+      const breakdownEl = document.getElementById("quote-breakdown");
+      let rowsHtml = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-white font-medium">${q.eventObj.label} Base</p>
+            <p class="text-[11px] text-zinc-400">${formatINR(q.eventObj.basePrice)} × ${calcState.days} ${calcState.days === 1 ? "Day" : "Days"}</p>
+          </div>
+          <span class="text-zinc-200 font-medium">${formatINR(q.baseTotal)}</span>
+        </div>
+      `;
+
+      if (q.locationTotal > 0) {
+        rowsHtml += `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-white font-medium">Outstation Travel &amp; Stay</p>
+              <p class="text-[11px] text-zinc-400">Crew logistics estimate</p>
+            </div>
+            <span class="text-zinc-200 font-medium">${formatINR(q.locationTotal)}</span>
+          </div>
+        `;
+      }
+
+      q.addonItems.forEach(item => {
+        rowsHtml += `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-zinc-200">${item.name}</p>
+              <p class="text-[11px] text-zinc-500">${item.detail}</p>
+            </div>
+            <span class="text-zinc-300">${formatINR(item.cost)}</span>
+          </div>
+        `;
+      });
+
+      breakdownEl.innerHTML = rowsHtml;
+
+      // Totals
+      document.getElementById("quote-subtotal").textContent = formatINR(q.subtotal);
+      const discountRow = document.getElementById("discount-row");
+      if (q.hasDiscount) {
+        discountRow.classList.remove("hidden");
+        document.getElementById("quote-discount").textContent = `-${formatINR(q.discountAmount)}`;
+      } else {
+        discountRow.classList.add("hidden");
+      }
+      document.getElementById("quote-grand-total").textContent = formatINR(q.grandTotal);
+    }
+
+    // Load Signature Package Presets into Calculator
+    function loadPresetPackage(preset) {
+      if (preset === "silver") {
+        calcState.eventTypeId = "engagement";
+        calcState.days = 1;
+        calcState.location = "local";
+        calcState.selectedAddons = new Set(["candid", "reel"]);
+      } else if (preset === "royal") {
+        calcState.eventTypeId = "wedding";
+        calcState.days = 2;
+        calcState.location = "local";
+        calcState.selectedAddons = new Set(["candid", "cinema4k", "drone", "album"]);
+      } else if (preset === "grand") {
+        calcState.eventTypeId = "wedding";
+        calcState.days = 3;
+        calcState.location = "outstation";
+        calcState.selectedAddons = new Set(["candid", "cinema4k", "drone", "album", "prewed", "reel"]);
+      }
+
+      document.getElementById("days-display").textContent = calcState.days;
+      document.getElementById("days-label").textContent = calcState.days === 1 ? "Day" : "Days";
+      setLocationType(calcState.location);
+      renderEventTypes();
+      renderAddons();
+      updateQuoteSummary();
+
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+      showToast("Package loaded in calculator! Customize freely.");
+    }
+
+    function resetCalculator() {
+      calcState.eventTypeId = "wedding";
+      calcState.days = 1;
+      calcState.location = "local";
+      calcState.selectedAddons = new Set();
+
+      document.getElementById("days-display").textContent = 1;
+      document.getElementById("days-label").textContent = "Day";
+      setLocationType("local");
+      renderEventTypes();
+      renderAddons();
+      updateQuoteSummary();
+      showToast("Calculator reset to default.");
+    }
+
+    // =========================================================================
+    // 6. WHATSAPP BOOKING & COPY ESTIMATE
+    // =========================================================================
+    function buildQuoteMessage() {
+      const q = calculateQuoteData();
+      const name = document.getElementById("client-name").value.trim() || "Guest";
+      const date = document.getElementById("client-date").value || "To be decided";
+      const city = document.getElementById("client-city").value.trim() || "Not specified";
+      const notes = document.getElementById("client-notes").value.trim();
+
+      const addonsList = q.addonItems.length > 0
+        ? q.addonItems.map(i => `• ${i.name} (${formatINR(i.cost)})`).join("\n")
+        : "• None";
+
+      let msg = `✨ *ROYAL FRAME STUDIO — BOOKING QUOTE* ✨\n\n`;
+      msg += `*Client:* ${name}\n`;
+      msg += `*Event Date:* ${date}\n`;
+      msg += `*City / Venue:* ${city}\n`;
+      msg += `--------------------------\n`;
+      msg += `*Event Type:* ${q.eventObj.label} (${calcState.days} ${calcState.days === 1 ? "Day" : "Days"})\n`;
+      msg += `*Location:* ${calcState.location === "outstation" ? "Outstation (+₹15,000)" : "Local City"}\n\n`;
+      msg += `*Selected Add-ons:*\n${addonsList}\n`;
+      msg += `--------------------------\n`;
+      msg += `Subtotal: ${formatINR(q.subtotal)}\n`;
+      if (q.hasDiscount) {
+        msg += `Combo Discount (10%): -${formatINR(q.discountAmount)}\n`;
+      }
+      msg += `*Estimated Total: ${formatINR(q.grandTotal)}*\n`;
+      if (notes) {
+        msg += `\n*Notes:* ${notes}\n`;
+      }
+      msg += `\nPlease confirm availability for my dates!`;
+
+      return msg;
+    }
+
+    function sendToWhatsApp() {
+      const name = document.getElementById("client-name").value.trim();
+      const city = document.getElementById("client-city").value.trim();
+
+      if (!name || !city) {
+        showToast("Please enter your Name and City/Venue first.");
+        if (!name) document.getElementById("client-name").focus();
+        else document.getElementById("client-city").focus();
+        return;
+      }
+
+      const message = buildQuoteMessage();
+      const url = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("Opening WhatsApp with your custom quote...");
+    }
+
+    function copyEstimate() {
+      const message = buildQuoteMessage();
+      const textarea = document.createElement("textarea");
+      textarea.value = message;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Estimate copied to clipboard!");
+      } catch (err) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function openQuickWhatsApp() {
+      const quickMsg = "Hello Royal Frame Studio! I'd like to inquire about photography & cinema packages for my upcoming event.";
+      const url = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(quickMsg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE PAGE
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPortfolio();
+      renderEventTypes();
+      renderAddons();
+      updateQuoteSummary();
+    });
+  </script>
+</body>
+</html>
